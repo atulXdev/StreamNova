@@ -446,6 +446,9 @@ export default function StreamNovaApp() {
                     </button>
                   </div>
                 </div>
+
+                {/* Adsterra Native Banner — below player bar */}
+                <NativeBannerAd />
               </>
             ) : (
               <div className="welcome">
@@ -458,6 +461,9 @@ export default function StreamNovaApp() {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>
                   Bookmark App
                 </button>
+
+                {/* Adsterra Banner 468x60 — on welcome screen */}
+                <BannerAd />
               </div>
             )}
           </div>
@@ -503,5 +509,45 @@ function ChItem({ ch, isActive, onPlay }: { ch: Channel; isActive: boolean; onPl
         </div>
       </div>
     </button>
+  );
+}
+
+// === ADSTERRA: Native Banner Ad (below player) ===
+function NativeBannerAd() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const s = document.createElement('script');
+    s.async = true;
+    s.setAttribute('data-cfasync', 'false');
+    s.src = 'https://pl28790139.effectivegatecpm.com/ee88b9812db2903c4f2737d474a679e3/invoke.js';
+    containerRef.current.appendChild(s);
+  }, []);
+  return (
+    <div className="ad-native-wrap">
+      <div ref={containerRef} id="container-ee88b9812db2903c4f2737d474a679e3" />
+    </div>
+  );
+}
+
+// === ADSTERRA: Banner 468x60 Ad (welcome screen) ===
+function BannerAd() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const w = window as any;
+    w.atOptions = {
+      key: '88a1aa486360fe3515f9891b87eeb0b1',
+      format: 'iframe',
+      height: 60,
+      width: 468,
+      params: {},
+    };
+    const s = document.createElement('script');
+    s.src = 'https://www.highperformanceformat.com/88a1aa486360fe3515f9891b87eeb0b1/invoke.js';
+    containerRef.current.appendChild(s);
+  }, []);
+  return (
+    <div className="ad-banner-wrap" ref={containerRef} />
   );
 }

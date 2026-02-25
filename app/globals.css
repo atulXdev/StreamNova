@@ -764,6 +764,32 @@ img {
   background: var(--bg-700);
 }
 
+/* AD CONTAINERS */
+.ad-native-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: var(--bg-900);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 4px 0;
+  flex-shrink: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ad-banner-wrap {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.ad-banner-wrap iframe {
+  border-radius: 8px;
+  max-width: 100%;
+}
+
 .empty-state {
   display: flex;
   flex-direction: column;
